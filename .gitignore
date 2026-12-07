@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+dist/
+cef_binaries/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

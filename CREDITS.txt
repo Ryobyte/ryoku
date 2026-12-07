@@ -1,0 +1,22 @@
+Ryoku, made by Ryo.
+
+Ryoku runs on these projects. Thank you to their authors.
+
+Helium               imput and contributors      GPL-3.0
+                     https://github.com/imputnet/helium
+                     https://github.com/imputnet/helium-windows
+ungoogled-chromium   its contributors            BSD 3-Clause
+                     https://github.com/ungoogled-software/ungoogled-chromium
+Chromium             The Chromium Authors        BSD 3-Clause
+                     https://www.chromium.org/
+uBlock Origin        Raymond Hill and others     GPL-3.0
+                     https://github.com/gorhill/uBlock
+
+The engine folder is Helium's official Windows release. Ryoku changes these things in it:
+- the word "Helium" in the interface text (engine\locales)
+- the name and icon of engine\chrome.exe
+- a few lines in the Extensions page that let themes change without a restart (engine\resources.pak)
+- it removes unused languages and helper programs
+The code for this is in crates\ryoku\src (pak.rs, exe.rs, main.rs).
+Helium's source code and license are at the addresses above. Helium's authors do not make or
+endorse Ryoku.

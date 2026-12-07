@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <base target="_top" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/ryoku.svg" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body class="page-home">
+  <div class="home-top"><a class="plain-btn" href="/settings" aria-label="Settings" title="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a></div>
+  <main class="home-main">
+    <time id="clock" class="clock" hidden></time>
+    <h1 class="wordmark"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15.2c-.1 5.6-.8 9.300-2.2 10.4-1 .8-2.4.6-3.8.1"/><path d="M11.6 3.2c0 7.6-1.8 13-7.4 17.300"/></svg>Ryoku</h1>
+    <form id="search-form" class="searchbox" action="/search" role="search" autocomplete="off">
+        <input id="q" name="q" type="search" dir="auto" placeholder="Search for…" aria-label="Search" autofocus required />
+        <button type="button" class="plain-btn clear" aria-label="Clear"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button type="submit" class="plain-btn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </form>
+    <nav id="sites" class="sites" aria-label="Pinned sites" hidden></nav>
+  </main>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>

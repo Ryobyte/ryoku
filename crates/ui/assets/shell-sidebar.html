@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tabs</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/ryoku.svg" />
+  <link rel="stylesheet" href="/assets/css/shell.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <div id="glass" hidden></div>
+  <div id="bar" class="bar hidden">
+    <div class="nav">
+      <button id="back" title="Back (Alt+Left)" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <button id="forward" title="Forward (Alt+Right)" aria-label="Forward"><svg class="i" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+      <button id="reload" title="Reload (Ctrl+R)" aria-label="Reload"><svg class="i" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.100M19 4v4h-4"/></svg></button>
+      <button id="hide" title="Hide tabs (Ctrl+Shift+S)" aria-label="Hide tabs"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.500"/><path d="M10 5v14"/></svg></button>
+    </div>
+    <form id="url-form" class="url" autocomplete="off">
+      <input id="url" spellcheck="false" placeholder="Search or enter address" aria-label="Address" />
+      <button id="star" type="button" title="Bookmark (Ctrl+D)" aria-label="Bookmark"><svg class="i" viewBox="0 0 24 24"><path d="m12 4 2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.800z"/></svg></button>
+    </form>
+    <div id="sugs" class="sugs hidden" role="listbox"></div>
+  </div>
+  <form id="find" class="url hidden">
+    <input id="find-text" placeholder="Find in page" aria-label="Find in page" />
+    <button type="button" id="find-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </form>
+  <div id="asks"></div>
+  <div id="pins" class="pins" aria-label="Pinned sites"></div>
+  <div id="space-name" class="space-name"></div>
+  <button id="new-tab" class="row new" title="New tab (Ctrl+T)">
+    <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="title">New tab</span>
+  </button>
+  <div id="tabs" class="tabs" role="tablist" aria-orientation="vertical"></div>
+  <div id="downloads"></div>
+  <div id="spaces" class="spaces" aria-label="Workspaces"></div>
+  <div class="foot">
+    <button data-path="/settings" title="Settings (Ctrl+,)" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+    <button data-path="/settings#extensions" title="Extensions" aria-label="Extensions"><svg class="i" viewBox="0 0 24 24"><path d="M9 4.5a2 2 0 0 1 4 0V6h4a1 1 0 0 1 1 1v4h1.500a2 2 0 0 1 0 4H18v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3z"/></svg></button>
+    <button data-path="/settings#passwords" title="Passwords" aria-label="Passwords"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg></button>
+    <button id="mode" title="Light or dark" aria-label="Switch light or dark"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button id="hide2" title="Hide tabs (Ctrl+Shift+S)" aria-label="Hide tabs"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.500"/><path d="M10 5v14"/></svg></button>
+  </div>
+  <div id="menu" class="menu hidden" role="menu"></div>
+  <script src="/assets/js/shell-sidebar.js"></script>
+</body>
+</html>

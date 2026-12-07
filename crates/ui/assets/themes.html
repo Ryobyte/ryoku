@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Theme Studio — NovaRust</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body class="page-settings">
+  <header class="search-header">
+    <div class="search-header-inner">
+      <a href="/" class="mini-brand">
+        <span class="mini-logo">⚡</span>
+        <span class="mini-brand-name">NovaRust</span>
+      </a>
+      <div class="settings-title">Built-in Website Theme &amp; Dark Mode Studio</div>
+      <div class="topbar-actions">
+        <a href="/" class="icon-btn">Home</a>
+        <a href="/vault" class="icon-btn">Vault</a>
+        <a href="/settings" class="icon-btn">Settings</a>
+        <button id="theme-toggle" class="icon-btn" type="button">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="settings-container">
+    <section class="settings-card">
+      <h2>Create or Edit Website Theme Rule</h2>
+      <p class="settings-desc">
+        Force Dark Mode or any custom theme on any bright website (e.g. <code>pinterest.com</code>) or set <code>*</code> for all websites. Photos, pins, and videos stay in natural colors automatically.
+      </p>
+
+      <form id="theme-rule-form" class="studio-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Target Website (<code>*</code> for All Sites, or e.g. <code>pinterest.com</code>)</span>
+            <input id="rule-host" type="text" class="text-input" value="pinterest.com" placeholder="pinterest.com or *" required />
+          </label>
+          <label class="field field--inline">
+            <input id="rule-enabled" type="checkbox" checked />
+            <span>Enable Theme Rule</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Choose Theme Preset</span>
+          <div id="preset-grid" class="preset-grid"></div>
+        </div>
+
+        <div class="slider-grid">
+          <label class="field">
+            <span>Brightness: <strong id="val-brightness">100%</strong></span>
+            <input id="rule-brightness" type="range" min="60" max="140" value="100" />
+          </label>
+          <label class="field">
+            <span>Contrast: <strong id="val-contrast">100%</strong></span>
+            <input id="rule-contrast" type="range" min="60" max="140" value="100" />
+          </label>
+          <label class="field">
+            <span>Sepia: <strong id="val-sepia">0%</strong></span>
+            <input id="rule-sepia" type="range" min="0" max="100" value="0" />
+          </label>
+          <label class="field">
+            <span>Grayscale: <strong id="val-grayscale">0%</strong></span>
+            <input id="rule-grayscale" type="range" min="0" max="100" value="0" />
+          </label>
+        </div>
+
+        <div id="custom-colors-row" class="color-grid">
+          <label class="field">
+            <span>Background Color</span>
+            <input id="rule-bg" type="color" value="#12151c" />
+          </label>
+          <label class="field">
+            <span>Text Color</span>
+            <input id="rule-text" type="color" value="#e6ecf5" />
+          </label>
+          <label class="field">
+            <span>Accent / Link Color</span>
+            <input id="rule-accent" type="color" value="#38bdf8" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Optional Custom CSS Override</span>
+          <textarea id="rule-css" class="text-input code-textarea" rows="3" placeholder="/* Example: body { font-family: Inter, sans-serif !important; } */"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="search-submit">Save Theme Rule</button>
+          <span id="theme-save-status" class="status-note"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="settings-card">
+      <h2>Saved Site &amp; Global Theme Rules</h2>
+      <p class="settings-desc">Stored locally in SQLite and applied automatically by the built-in browser extension.</p>
+      <div id="saved-rules-list" class="engine-table">Loading…</div>
+    </section>
+  </main>
+
+  <script src="/assets/js/themes.js"></script>
+</body>
+</html>

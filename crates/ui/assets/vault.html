@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Password Vault — NovaRust</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body class="page-settings">
+  <header class="search-header">
+    <div class="search-header-inner">
+      <a href="/" class="mini-brand">
+        <span class="mini-logo">⚡</span>
+        <span class="mini-brand-name">NovaRust</span>
+      </a>
+      <div class="settings-title">Local Encrypted Password Vault (AES-256-GCM + Argon2id)</div>
+      <div class="topbar-actions">
+        <a href="/" class="icon-btn">Home</a>
+        <a href="/themes" class="icon-btn">Themes</a>
+        <a href="/settings" class="icon-btn">Settings</a>
+        <button id="theme-toggle" class="icon-btn" type="button">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="settings-container">
+    <!-- Setup / Unlock Card -->
+    <section id="vault-auth-card" class="settings-card">
+      <h2 id="vault-auth-title">Unlock Local Password Vault</h2>
+      <p id="vault-auth-desc" class="settings-desc">
+        All passwords are encrypted locally on your device with AES-256-GCM and Argon2id. Nothing ever leaves your computer.
+      </p>
+
+      <form id="vault-auth-form" class="studio-form">
+        <label class="field">
+          <span>Master Password</span>
+          <input id="vault-master-input" type="password" class="text-input" minlength="6" placeholder="Enter master password (min 6 chars)…" required />
+        </label>
+        <div class="form-actions">
+          <button id="vault-auth-submit" type="submit" class="search-submit">Unlock Vault</button>
+          <span id="vault-auth-error" class="status-note status-note--error"></span>
+        </div>
+      </form>
+      <div id="vault-db-path" class="settings-path"></div>
+    </section>
+
+    <!-- Unlocked Workspace -->
+    <div id="vault-unlocked-area" class="hidden">
+      <section class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2>Add or Update Credential</h2>
+            <p class="settings-desc">Saved entries auto-fill on matching websites via the built-in browser extension.</p>
+          </div>
+          <button id="vault-lock-btn" class="icon-btn" type="button">🔒 Lock Vault</button>
+        </div>
+
+        <form id="cred-form" class="studio-form">
+          <input id="cred-id" type="hidden" />
+          <div class="form-row">
+            <label class="field">
+              <span>Website URL or Domain</span>
+              <input id="cred-origin" type="text" class="text-input" placeholder="https://www.pinterest.com" required />
+            </label>
+            <label class="field">
+              <span>Title (optional)</span>
+              <input id="cred-title" type="text" class="text-input" placeholder="Pinterest" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Username / Email</span>
+              <input id="cred-username" type="text" class="text-input" placeholder="you@example.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <div class="input-with-btn">
+                <input id="cred-password" type="password" class="text-input" placeholder="Password" required />
+                <button id="cred-toggle-vis" class="icon-btn" type="button">Show</button>
+                <button id="cred-gen-btn" class="icon-btn" type="button">Generate</button>
+              </div>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Notes (encrypted locally)</span>
+            <input id="cred-notes" type="text" class="text-input" placeholder="Optional notes…" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="search-submit">Save Credential</button>
+            <button id="cred-reset-btn" type="button" class="icon-btn">Clear Form</button>
+            <span id="cred-status" class="status-note"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2>Saved Local Passwords</h2>
+            <p class="settings-desc" id="vault-count-label">0 credentials stored locally</p>
+          </div>
+          <input id="vault-search" type="search" class="text-input text-input--compact" placeholder="Filter by site or username…" />
+        </div>
+        <div id="vault-list" class="engine-table" style="margin-top: 14px;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/assets/js/vault.js"></script>
+</body>
+</html>

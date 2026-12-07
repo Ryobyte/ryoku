@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ryoku Studio</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="popup-header">
+    <div class="brand">Ryoku</div>
+    <div id="current-host" class="host-badge">—</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="themes" type="button">🎨 Site Theme</button>
+    <button class="tab" data-tab="vault" type="button">🔑 Local Vault</button>
+  </nav>
+
+  <!-- Tab 1: Built-in Website Theme / Dark Mode -->
+  <section id="tab-themes" class="panel">
+    <div class="row-between">
+      <label class="toggle-row">
+        <input id="site-enabled" type="checkbox" />
+        <span>Enable custom theme on this site</span>
+      </label>
+      <select id="scope-select" class="compact-select">
+        <option value="site">This Site</option>
+        <option value="global">All Sites (*)</option>
+      </select>
+    </div>
+
+    <div id="popup-presets" class="preset-buttons"></div>
+
+    <div class="sliders">
+      <label>Brightness <span id="p-val-b">100%</span>
+        <input id="p-brightness" type="range" min="60" max="140" value="100" />
+      </label>
+      <label>Contrast <span id="p-val-c">100%</span>
+        <input id="p-contrast" type="range" min="60" max="140" value="100" />
+      </label>
+      <label>Sepia <span id="p-val-s">0%</span>
+        <input id="p-sepia" type="range" min="0" max="100" value="0" />
+      </label>
+    </div>
+
+    <div class="footer-actions">
+      <button id="btn-reset-site" type="button" class="btn-secondary">Reset Site</button>
+      <button id="btn-open-themes" type="button" class="btn-primary">Full Theme Studio</button>
+    </div>
+  </section>
+
+  <!-- Tab 2: Built-in Local Encrypted Password Vault -->
+  <section id="tab-vault" class="panel hidden">
+    <div id="vault-locked-view" class="hidden">
+      <p id="vault-lock-msg" class="muted">Unlock your local encrypted password vault.</p>
+      <form id="popup-unlock-form" class="unlock-form">
+        <input id="popup-master-pw" type="password" placeholder="Master password…" minlength="6" required />
+        <button id="popup-unlock-btn" type="submit" class="btn-primary">Unlock</button>
+      </form>
+      <div id="popup-vault-err" class="error-text"></div>
+    </div>
+
+    <div id="vault-open-view" class="hidden">
+      <div class="row-between">
+        <span class="muted" id="vault-match-label">Saved logins for this site</span>
+        <button id="popup-lock-btn" type="button" class="btn-secondary">🔒 Lock</button>
+      </div>
+      <div id="popup-cred-list" class="cred-list"></div>
+      <div class="footer-actions">
+        <button id="btn-gen-pw" type="button" class="btn-secondary">Copy New Password</button>
+        <button id="btn-open-vault" type="button" class="btn-primary">Open Full Vault</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

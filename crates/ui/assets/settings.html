@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/ryoku.svg" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <div class="settings">
+    <nav aria-label="Settings sections">
+      <h1>Settings</h1>
+      <a href="#general"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>General</a>
+      <a href="#appearance"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Appearance</a>
+      <a href="#css"><svg class="i" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg>Custom CSS</a>
+      <a href="#workspaces"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>Workspaces</a>
+      <a href="#history"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>History</a>
+      <a href="#downloads"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></svg>Downloads</a>
+      <a href="#search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Search engines</a>
+      <a href="#extensions"><svg class="i" viewBox="0 0 24 24"><path d="M9 4.5a2 2 0 0 1 4 0V6h4a1 1 0 0 1 1 1v4h1.500a2 2 0 0 1 0 4H18v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3z"/></svg>Extensions</a>
+      <a href="#themes"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/></svg>Website themes</a>
+      <a href="#passwords"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>Passwords</a>
+      <a href="#privacy"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg>Privacy and data</a>
+      <a href="#shortcuts"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 14h10M7 11h.01M12 11h.01M17 11h.01"/></svg>Shortcuts</a>
+      <a href="#about"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>About</a>
+    </nav>
+    <main>
+      <section class="pane" id="p-general">
+        <h2>General</h2><p class="lede">Changes save as you make them.</p>
+        <div class="group">
+          <label class="set"><div>Address bar searches with</div><select id="provider" class="text-input"><option value="metasearch">Ryoku search</option><option value="google">Google</option></select></label>
+
+          <label class="set"><div>Home page</div><select id="home-style" class="text-input"><option value="simple">Simple</option><option value="sites">With pinned sites</option><option value="clock">Clock and pinned sites</option></select></label>
+          <label class="set"><div>Wallpaper on the home page<small>Your desktop wallpaper, blurred.</small></div><input type="checkbox" class="sw" role="switch" id="home-wall" /></label>
+          <label class="set"><div>Reopen tabs on start</div><input type="checkbox" class="sw" role="switch" id="restore" /></label>
+          <label class="set"><div>Put unused tabs to sleep<small>Saves memory. Tabs with sound, calls or text you typed stay awake.</small></div><select id="sleep" class="text-input"><option value="10">After 10 minutes</option><option value="30">After 30 minutes</option><option value="60">After 1 hour</option><option value="0">Never</option></select></label>
+          <label class="set"><div>Spelling suggestions<small>Offers “did you mean”. Sends your search words to Google.</small></div><input type="checkbox" class="sw" role="switch" id="spell" /></label>
+
+        </div>
+      </section>
+      <section class="pane" id="p-appearance">
+        <h2>Appearance</h2><p class="lede">Pick a theme, then change anything you like.</p>
+        <div class="group"><div class="set col"><div class="theme-grid"><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#171615", "accent_color": "#f0917a", "sidebar_tint": "", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#242323 34%,#171615 34%)"><b style="background:#f0917a"></b></i>Ryoku</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#171615", "accent_color": "#f0917a", "sidebar_tint": "", "theme_mode": "dark", "glass": true}'><i style="background:linear-gradient(rgb(10 12 18 / .25),rgb(10 12 18 / .25)), url(/api/wallpaper) center/cover, linear-gradient(135deg,#6d7f9c,#b58fa0)"><b style="background:#f0917a"></b></i>Glass</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#07070a", "accent_color": "#38bdf8", "sidebar_tint": "", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#151518 34%,#07070a 34%)"><b style="background:#38bdf8"></b></i>Obsidian</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#1a1216", "accent_color": "#f2a7b8", "sidebar_tint": "#8a3a55", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#432933 34%,#1a1216 34%)"><b style="background:#f2a7b8"></b></i>Rosé</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#0e1512", "accent_color": "#86c99a", "sidebar_tint": "#2c6a4a", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#23372d 34%,#0e1512 34%)"><b style="background:#86c99a"></b></i>Forest</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#0a1220", "accent_color": "#6cb6ff", "sidebar_tint": "#1f4f9c", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#1d2e4b 34%,#0a1220 34%)"><b style="background:#6cb6ff"></b></i>Ocean</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#180f10", "accent_color": "#ffa66b", "sidebar_tint": "#9c3b3b", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#452728 34%,#180f10 34%)"><b style="background:#ffa66b"></b></i>Sunset</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#14121c", "accent_color": "#b9a3f5", "sidebar_tint": "#5b3fa8", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#332a4b 34%,#14121c 34%)"><b style="background:#b9a3f5"></b></i>Lavender</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#16140f", "accent_color": "#e0c080", "sidebar_tint": "#6b5526", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#383122 34%,#16140f 34%)"><b style="background:#e0c080"></b></i>Sand</button><button type="button" class="theme-card" data-look='{"surface_preset": "custom", "custom_bg": "#101010", "accent_color": "#d8d8d8", "sidebar_tint": "", "theme_mode": "dark", "glass": false}'><i style="background:linear-gradient(90deg,#1e1e1e 34%,#101010 34%)"><b style="background:#d8d8d8"></b></i>Mono</button></div></div></div>
+        <div class="group">
+          <label class="set"><div>Light mode</div><input type="checkbox" class="sw" role="switch" id="light" /></label>
+          <label class="set" id="bg-row"><div>Background</div><input id="app-custom-bg" type="color" /></label>
+          <div class="set"><div>Accent</div><div class="swatch-row">
+              <button type="button" class="accent-dot" data-accent="#38bdf8" style="background:#38bdf8" title="Sky"></button>
+              <button type="button" class="accent-dot" data-accent="#a855f7" style="background:#a855f7" title="Violet"></button>
+              <button type="button" class="accent-dot" data-accent="#10b981" style="background:#10b981" title="Emerald"></button>
+              <button type="button" class="accent-dot" data-accent="#f43f5e" style="background:#f43f5e" title="Rose"></button>
+              <button type="button" class="accent-dot" data-accent="#f59e0b" style="background:#f59e0b" title="Amber"></button>
+              <button type="button" class="accent-dot" data-accent="#f4f4f5" style="background:#f4f4f5" title="Minimal White"></button>
+              <input id="app-accent-picker" type="color" value="#38bdf8" title="Custom Accent" style="width:34px; height:30px; border-radius:8px; border:1px solid var(--border); background:transparent; cursor:pointer;" />
+            </div></div>
+          <div class="set" id="tint-row"><div>Toolbar and sidebar color</div><span class="swatch-row"><input id="tint" type="color" aria-label="Toolbar and sidebar color" /><button id="no-tint" class="icon-btn" type="button">Same as background</button></span></div>
+        </div>
+        <div class="group">
+          <label class="set"><div>Glass<small>Your desktop wallpaper, blurred, behind the sidebar.</small></div><input type="checkbox" class="sw" role="switch" id="glass-on" /></label>
+          <label class="set"><div>Window opacity<small>Below 100% you see through the whole window, pages included.</small></div><span><input id="opacity" type="range" min="70" max="100" /> <output></output></span></label>
+        </div>
+        <div class="group">
+          <div class="set col"><div>Tabs</div><div class="layout-choice-grid"><button type="button" class="layout-choice" data-placement="left"><div class="layout-preview layout-preview--left"><span></span><div></div></div><strong>Left</strong></button><button type="button" class="layout-choice" data-placement="top"><div class="layout-preview layout-preview--top"><span></span><div></div></div><strong>Top</strong></button><button type="button" class="layout-choice" data-placement="right"><div class="layout-preview layout-preview--right"><div></div><span></span></div><strong>Right</strong></button></div></div>
+          <label class="set"><div>Compact tabs</div><input type="checkbox" class="sw" role="switch" id="compact" /></label>
+          <label class="set"><div>Corner rounding</div><span><input id="radius" type="range" min="4" max="16" /> <output></output></span></label>
+          <label class="set"><div>Address bar</div><select id="toolbar" class="text-input"><option value="sidebar">In the sidebar</option><option value="top">Above the page</option></select></label>
+          <label class="set"><div>Space around the page</div><span><input id="gap" type="range" min="0" max="16" /> <output></output></span></label>
+          <label class="set"><div>Sidebar width</div><span><input id="width" type="range" min="185" max="320" /> <output></output></span></label>
+        </div>
+        <div class="group" id="engine-layout" hidden>
+          <div class="set"><div>Tabs, Zen mode and toolbar<small>Left, right or top tabs, hidden sidebar, and which buttons show.</small></div><button class="icon-btn" type="button" data-chrome="chrome://settings/appearance">Change</button></div>
+        </div>
+      </section>
+      <section class="pane" id="p-css">
+        <h2>Custom CSS</h2><p class="lede">Restyle the sidebar, home page and results. Settings is never affected, so you can always undo a mistake here.</p>
+        <div class="settings-card studio-form">
+          <textarea id="css" class="text-input code-textarea" rows="14" spellcheck="false" dir="ltr" placeholder=".row.active { background: #3b2a55; }&#10;.wordmark { font-family: Georgia, serif; }"></textarea>
+          <div class="form-actions"><button id="css-save" class="search-submit" type="button">Apply CSS</button><span id="css-note" class="status-note"></span></div>
+        </div>
+      </section>
+      <section class="pane" id="p-workspaces">
+        <h2>Workspaces</h2><p class="lede">Separate sets of tabs, for example work and study. Switch between them at the bottom of the sidebar, or drag a tab onto one.</p>
+        <div class="group"><div id="space-list"></div>
+          <form id="add-space" class="set"><input id="space-new" class="text-input" maxlength="24" placeholder="New workspace name" required /><button class="icon-btn">Add</button></form></div>
+      </section>
+      <section class="pane" id="p-history">
+        <h2>History and bookmarks</h2><p class="lede">Stored on this computer only.</p>
+        <div class="group">
+          <div class="set"><input id="hist-q" type="search" class="text-input" placeholder="Search titles and addresses" style="flex:1" /><select id="hist-kind" class="text-input"><option value="">History</option><option value="1">Bookmarks</option></select></div>
+          <div id="hist-list"></div>
+        </div>
+        <button id="hist-clear" class="icon-btn" type="button">Clear history</button>
+      </section>
+      <section class="pane" id="p-downloads">
+        <h2>Downloads</h2><p class="lede">Files go to your Downloads folder.</p>
+        <div class="group" id="dl-list"></div>
+      </section>
+      <section class="pane" id="p-search">
+        <h2>Search engines</h2><p class="lede">Every search asks the engines below at the same time and merges their results. An engine that blocks you is skipped for a while, then tried again.</p>
+        <div class="group"><div id="engines"></div>
+          <div class="set"><div>Check that engines are working<small id="test-note">Sends one test search to each engine.</small></div><button id="test" class="icon-btn" type="button">Test engines</button></div>
+        </div>
+        <div class="group">
+          <label class="set"><div>Wait for slow engines<small>Faster engines show up straight away either way.</small></div><span><input id="timeout" type="range" min="2000" max="15000" step="500" /> <output></output></span></label>
+
+          <label class="set"><div>Show these sites higher<small>One per line, such as github.com.</small></div><textarea id="preferred" class="text-input sites-box" dir="ltr" spellcheck="false"></textarea></label>
+          <label class="set"><div>Never show these sites<small>One per line.</small></div><textarea id="hidden-sites" class="text-input sites-box" dir="ltr" spellcheck="false"></textarea></label>
+          <label class="set"><div>Retry blocked engines through Tor<small>Slow, and often blocked too. Restart the browser to apply.</small></div><input type="checkbox" class="sw" role="switch" id="tor" /></label>
+
+        </div>
+        <form id="google-form" class="settings-card studio-form">
+          <div><h2>Google results</h2><p class="settings-desc" id="google-note">Google needs a free Custom Search key. Without one, type !g before a search to open it on Google.</p></div>
+          <div class="form-row">
+            <label class="field"><span>API key</span><input id="google-key" type="password" class="text-input" autocomplete="off" /></label>
+            <label class="field"><span>Search engine ID (CX)</span><input id="google-cx" class="text-input" autocomplete="off" /></label>
+          </div>
+          <div class="form-actions"><button class="search-submit">Save key</button></div>
+        </form>
+      </section>
+      <section class="pane" id="p-extensions">
+        <h2>Extensions</h2><p class="lede">Add extensions from the Chrome Web Store. Their buttons appear on the toolbar.</p>
+        <div class="group">
+          <div class="set"><div>Add extensions<small>Opens the Chrome Web Store.</small></div><button class="icon-btn" type="button" data-chrome="https://chromewebstore.google.com/">Open store</button></div>
+          <div class="set"><div>Manage extensions<small>Turn off, remove, or load an unpacked extension.</small></div><button class="icon-btn" type="button" data-chrome="chrome://extensions/">Manage</button></div>
+        </div>
+        <div class="group">
+<label class="set"><div>Extension buttons in the main window<small>Puts Chrome’s toolbar next to your tabs. Restart the browser to apply.</small></div><input type="checkbox" class="sw" role="switch" id="merged" /></label>
+        </div>
+      </section>
+      <section class="pane" id="p-themes"><h2>Website themes</h2><p class="lede">Give bright websites a dark or custom look.</p>
+    <section class="settings-card">
+      <h2>Create or Edit Website Theme Rule</h2>
+      <p class="settings-desc">
+        Force Dark Mode or any custom theme on any bright website (e.g. <code>pinterest.com</code>) or set <code>*</code> for all websites. Photos, pins, and videos stay in natural colors automatically.
+      </p>
+
+      <form id="theme-rule-form" class="studio-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Target Website (<code>*</code> for All Sites, or e.g. <code>pinterest.com</code>)</span>
+            <input id="rule-host" type="text" class="text-input" placeholder="pinterest.com or *" required />
+          </label>
+          <label class="field field--inline">
+            <input id="rule-enabled" type="checkbox" checked />
+            <span>Enable Theme Rule</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Choose Theme Preset</span>
+          <div id="preset-grid" class="preset-grid"></div>
+        </div>
+
+        <div class="slider-grid">
+          <label class="field">
+            <span>Brightness: <strong id="val-brightness">100%</strong></span>
+            <input id="rule-brightness" type="range" min="60" max="140" value="100" />
+          </label>
+          <label class="field">
+            <span>Contrast: <strong id="val-contrast">100%</strong></span>
+            <input id="rule-contrast" type="range" min="60" max="140" value="100" />
+          </label>
+          <label class="field">
+            <span>Sepia: <strong id="val-sepia">0%</strong></span>
+            <input id="rule-sepia" type="range" min="0" max="100" value="0" />
+          </label>
+          <label class="field">
+            <span>Grayscale: <strong id="val-grayscale">0%</strong></span>
+            <input id="rule-grayscale" type="range" min="0" max="100" value="0" />
+          </label>
+        </div>
+
+        <div id="custom-colors-row" class="color-grid">
+          <label class="field">
+            <span>Background Color</span>
+            <input id="rule-bg" type="color" value="#12151c" />
+          </label>
+          <label class="field">
+            <span>Text Color</span>
+            <input id="rule-text" type="color" value="#e6ecf5" />
+          </label>
+          <label class="field">
+            <span>Accent / Link Color</span>
+            <input id="rule-accent" type="color" value="#38bdf8" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Optional Custom CSS Override</span>
+          <textarea id="rule-css" class="text-input code-textarea" rows="3" placeholder="/* Example: body { font-family: Inter, sans-serif !important; } */"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="search-submit">Save Theme Rule</button>
+          <span id="theme-save-status" class="status-note"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="settings-card">
+      <h2>Saved Site &amp; Global Theme Rules</h2>
+      <p class="settings-desc">Stored locally in SQLite and applied automatically by the built-in browser extension.</p>
+      <div id="saved-rules-list" class="engine-table">Loading…</div>
+    </section>
+  </section>
+      <section class="pane" id="p-passwords"><h2>Passwords</h2><p class="lede">Encrypted and stored on this computer only.</p>
+    <!-- Setup / Unlock Card -->
+    <section id="vault-auth-card" class="settings-card">
+      <h2 id="vault-auth-title">Unlock Local Password Vault</h2>
+      <p id="vault-auth-desc" class="settings-desc">
+        All passwords are encrypted locally on your device with AES-256-GCM and Argon2id. Nothing ever leaves your computer.
+      </p>
+
+      <form id="vault-auth-form" class="studio-form">
+        <label class="field">
+          <span>Master Password</span>
+          <input id="vault-master-input" type="password" class="text-input" minlength="6" placeholder="Enter master password (min 6 chars)…" required />
+        </label>
+        <div class="form-actions">
+          <button id="vault-auth-submit" type="submit" class="search-submit">Unlock Vault</button>
+          <span id="vault-auth-error" class="status-note status-note--error"></span>
+        </div>
+      </form>
+      <div id="vault-db-path" class="settings-path"></div>
+    </section>
+
+    <!-- Unlocked Workspace -->
+    <div id="vault-unlocked-area" class="hidden">
+      <section class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2>Add or Update Credential</h2>
+            <p class="settings-desc">Saved entries auto-fill on matching websites via the built-in browser extension.</p>
+          </div>
+          <button id="vault-lock-btn" class="icon-btn" type="button">Lock Vault</button>
+        </div>
+
+        <form id="cred-form" class="studio-form">
+          <input id="cred-id" type="hidden" />
+          <div class="form-row">
+            <label class="field">
+              <span>Website URL or Domain</span>
+              <input id="cred-origin" type="text" class="text-input" placeholder="https://www.pinterest.com" required />
+            </label>
+            <label class="field">
+              <span>Title (optional)</span>
+              <input id="cred-title" type="text" class="text-input" placeholder="Pinterest" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field">
+              <span>Username / Email</span>
+              <input id="cred-username" type="text" class="text-input" placeholder="you@example.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <div class="input-with-btn">
+                <input id="cred-password" type="password" class="text-input" placeholder="Password" required />
+                <button id="cred-toggle-vis" class="icon-btn" type="button">Show</button>
+                <button id="cred-gen-btn" class="icon-btn" type="button">Generate</button>
+              </div>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Notes (encrypted locally)</span>
+            <input id="cred-notes" type="text" class="text-input" placeholder="Optional notes…" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="search-submit">Save Credential</button>
+            <button id="cred-reset-btn" type="button" class="icon-btn">Clear Form</button>
+            <span id="cred-status" class="status-note"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card-header">
+          <div>
+            <h2>Saved Local Passwords</h2>
+            <p class="settings-desc" id="vault-count-label">0 credentials stored locally</p>
+          </div>
+          <input id="vault-search" type="search" class="text-input text-input--compact" placeholder="Filter by site or username…" />
+        </div>
+        <div id="vault-list" class="engine-table" style="margin-top: 14px;"></div>
+      </section>
+    </div>
+  </section>
+      <section class="pane" id="p-privacy">
+        <h2>Privacy and data</h2><p class="lede">What the browser keeps on this computer.</p>
+        <div class="group"><div class="set"><div>Saved search results<small id="cache-note"></small></div><button id="clear-cache" class="icon-btn" type="button">Clear</button></div></div>
+      </section>
+      <section class="pane" id="p-shortcuts"><h2>Shortcuts</h2><p class="lede">Right-click a tab for more actions, or drag it to reorder or pin it.</p>
+        <div class="group"><div class="set"><div>New tab</div><kbd>Ctrl+T</kbd></div><div class="set"><div>Close tab</div><kbd>Ctrl+W</kbd></div><div class="set"><div>Reopen closed tab</div><kbd>Ctrl+Shift+T</kbd></div><div class="set"><div>Next or previous tab</div><kbd>Ctrl+Tab / Ctrl+Shift+Tab</kbd></div><div class="set"><div>Address bar</div><kbd>Ctrl+L</kbd></div><div class="set"><div>Show or hide tabs</div><kbd>Ctrl+Shift+S</kbd></div><div class="set"><div>Back or forward</div><kbd>Alt+← / Alt+→</kbd></div><div class="set"><div>Reload</div><kbd>Ctrl+R / F5</kbd></div><div class="set"><div>Settings</div><kbd>Ctrl+,</kbd></div><div class="set"><div>Find in page</div><kbd>Ctrl+F</kbd></div><div class="set"><div>Bookmark page</div><kbd>Ctrl+D</kbd></div><div class="set"><div>History</div><kbd>Ctrl+H</kbd></div><div class="set"><div>Downloads</div><kbd>Ctrl+J</kbd></div><div class="set"><div>Go to tab 1–8, or the last</div><kbd>Ctrl+1…8 / Ctrl+9</kbd></div><div class="set"><div>Zoom</div><kbd>Ctrl++ / Ctrl+- / Ctrl+0</kbd></div><div class="set"><div>Print</div><kbd>Ctrl+P</kbd></div><div class="set"><div>Full screen</div><kbd>F11</kbd></div><div class="set"><div>Developer tools</div><kbd>F12</kbd></div><div class="set"><div>Search box on a results page</div><kbd>/</kbd></div></div></section>
+      <section class="pane" id="p-about">
+        <h2>About</h2><p class="lede">Ryoku 0.10, made by Ryo.</p>
+        <div class="group">
+          <div class="set"><div>Helium<small>The browser Ryoku is based on, by imput and contributors. GPL-3.0.</small></div><a class="icon-btn" href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Source code</a></div>
+          <div class="set"><div>ungoogled-chromium<small>Privacy patches used by Helium. BSD 3-Clause.</small></div><a class="icon-btn" href="https://github.com/ungoogled-software/ungoogled-chromium" target="_blank" rel="noopener">Source code</a></div>
+          <div class="set"><div>Chromium<small>The engine, by the Chromium Authors. BSD 3-Clause.</small></div><a class="icon-btn" href="https://www.chromium.org/" target="_blank" rel="noopener">Website</a></div>
+          <div class="set"><div>uBlock Origin<small>Built-in ad blocker, by Raymond Hill and contributors. GPL-3.0.</small></div><a class="icon-btn" href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+        <p class="lede"><a href="/welcome?again">Open the welcome page</a></p>
+        <p class="lede">Ryoku changes Helium’s name in menus, lets themes change without a restart, and adds its own search, settings, themes and password vault. Helium’s authors do not make or endorse Ryoku.</p>
+      </section>
+    </main>
+  </div>
+  <div id="restart-bar" class="restart-bar" role="status" hidden><span>Restart Ryoku to finish this change. Your tabs come back.</span><button id="restart" class="search-submit" type="button">Restart now</button></div>
+  <script src="/assets/js/settings.js"></script>
+  <script src="/assets/js/themes.js"></script>
+  <script src="/assets/js/vault.js"></script>
+</body>
+</html>

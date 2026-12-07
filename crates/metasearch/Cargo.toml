@@ -1,0 +1,45 @@
+[package]
+name = "metasearch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native embedded Rust metasearch engine with progressive SSE streaming, Tor routing, dual-layer cache, and ranking plugins"
+
+[dependencies]
+image.workspace = true
+aes-gcm.workspace = true
+argon2.workspace = true
+arti-client.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+base64.workspace = true
+browser-ui = { path = "../ui" }
+directories.workspace = true
+futures.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+moka.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+rusqlite.workspace = true
+rustls.workspace = true
+scraper.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-stream.workspace = true
+tor-rtcompat.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+urlencoding.workspace = true
+uuid.workspace = true
+webpki-roots.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

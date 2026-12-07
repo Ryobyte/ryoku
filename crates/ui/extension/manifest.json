@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Ryoku",
+  "version": "1.4.0",
+  "description": "Ryoku's new tab page, website themes and password vault.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://ryoku.localhost/*"
+  ],
+  "action": {
+    "default_title": "Ryoku Themes & Local Vault",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "http://127.0.0.1/*",
+        "http://localhost/*",
+        "http://ryoku.localhost/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvBvC5v9lEXGvl8/OCzUjEG23jm0KHAcnBdwykEbEhnLTC3SC8Q+FUDubtWkWONr+Uo5jas+jUGxdvUd3EilzdJvK9fjAvI0pCd1Qbfjji9tKFaoyKQirOhdsAp/Uzbjwv20Y3t1H2KoSzHIkhhnv+ZcOhaE6iw3uPUfsdNqHhsoq32hX8OBaqilh7+AdefS9ZVPZawSwecjZtFweVZreELY19WtSRsqLpAVsfYGRuSR7LzkByvvYdQ18DCNwTudy76RVuKiJ25/8VsHlY80ojQm5RpWPv6NPfzOnqmq6vHhEJWNnlYvIJ3XfiuTfeUzxu32NfuUp09PsKGBuS+twBwIDAQAB",
+  "externally_connectable": {
+    "matches": [
+      "http://127.0.0.1/*",
+      "http://ryoku.localhost/*"
+    ]
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

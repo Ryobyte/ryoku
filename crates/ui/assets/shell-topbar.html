@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NovaRust Top Bar</title>
+  <link rel="stylesheet" href="/assets/css/shell.css" />
+</head>
+<body>
+  <div class="topbar-root">
+    <!-- Shown only in "Top Tabs (Google / Chrome-like)" mode -->
+    <div id="top-tabstrip" class="top-tabstrip hidden">
+      <div id="top-tabs-list" style="display:flex; align-items:center; gap:5px;"></div>
+      <button id="top-newtab-btn" class="top-newtab-btn" type="button" title="New Tab">+</button>
+    </div>
+
+    <!-- Sleek Modern Top Navigation & Search Bar -->
+    <div class="nav-row">
+      <div class="nav-group">
+        <button id="btn-sidebar" class="tool-btn" type="button" title="Toggle Tabs Panel">◧</button>
+        <button id="btn-back" class="tool-btn" type="button" title="Back">←</button>
+        <button id="btn-forward" class="tool-btn" type="button" title="Forward">→</button>
+        <button id="btn-reload" class="tool-btn" type="button" title="Reload">↻</button>
+        <button id="btn-home" class="tool-btn" type="button" title="Home">⌂</button>
+      </div>
+
+      <form id="omnibox-form" class="omnibox-form" autocomplete="off">
+        <span id="omnibox-icon" class="omnibox-icon">🔍</span>
+        <input
+          id="omnibox-input"
+          class="omnibox-input"
+          type="text"
+          spellcheck="false"
+          placeholder="Search with NovaRust or enter website URL (use !g for Google)..."
+        />
+        <span id="omnibox-badge" class="omnibox-badge">NovaRust</span>
+      </form>
+
+      <div class="nav-group">
+        <button id="btn-themes" class="tool-btn tool-btn--pill" type="button" title="Built-in Website Themes & Dark Mode">🎨 Themes</button>
+        <button id="btn-vault" class="tool-btn tool-btn--pill" type="button" title="Local Encrypted Password Vault">🔑 Vault</button>
+        <button id="btn-settings" class="tool-btn" type="button" title="Browser Appearance & Settings">⚙</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/shell-topbar.js"></script>
+</body>
+</html>
