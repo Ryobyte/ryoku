@@ -50,6 +50,14 @@ fn main() {
 
     // Already running: hand the links to the open window.
     let Some(_lock) = lock(&paths.vault_db.with_file_name("ryoku.lock")) else {
+        // It may still be starting. Helium must not start first, without Ryoku's extension.
+        #[cfg(windows)]
+        for _ in 0..40 {
+            if win::has_window(&program) {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(250));
+        }
         let _ = Command::new(&program)
             .arg(format!("--user-data-dir={}", profile.display()))
             .args(links)
@@ -87,6 +95,8 @@ fn main() {
 
     #[cfg(windows)]
     win::adopt_windows(program.clone(), exe.clone());
+    #[cfg(windows)]
+    win::refresh_registration(&exe);
 
     // Set while the Settings page asks for a restart.
     let restart = Arc::new(AtomicBool::new(false));
@@ -94,12 +104,16 @@ fn main() {
     {
         let (restart, pid, program) = (restart.clone(), pid.clone(), program.clone());
         let theme_dir = paths.theme_dir();
+        #[cfg(windows)]
+        let own = exe.clone();
         backend.hub.set_command_handler(move |cmd| match cmd {
             ShellCommand::Restart => {
                 restart.store(true, Ordering::SeqCst);
                 close(&program, pid.load(Ordering::SeqCst));
             }
             // The page that asked then has the browser read it (background.js).
+            #[cfg(windows)]
+            ShellCommand::MakeDefault => win::offer_as_default(&own),
             ShellCommand::UpdateAppearance { appearance } => {
                 if let Err(err) = theme::write(&theme_dir, &appearance) {
                     warn!(error = %err, "The toolbar theme was not written");

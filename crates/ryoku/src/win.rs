@@ -15,11 +15,15 @@ use windows::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
 };
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows::Win32::System::Registry::{
+    RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ,
+};
 use windows::Win32::System::Threading::{
     OpenProcess, QueryFullProcessImageNameW, TerminateProcess, PROCESS_NAME_WIN32,
     PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_TERMINATE,
 };
 use windows::Win32::UI::Shell::PropertiesSystem::{IPropertyStore, SHGetPropertyStoreForWindow};
+use windows::Win32::UI::Shell::{SHChangeNotify, SHCNE_ASSOCCHANGED, SHCNF_IDLIST};
 use windows::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GetClassNameW, GetWindow, GetWindowThreadProcessId, IsWindowVisible, LoadImageW,
     MessageBoxW, PostMessageW, SendNotifyMessageW, GW_OWNER, ICON_BIG, ICON_SMALL, IMAGE_ICON,
@@ -165,6 +169,89 @@ pub fn adopt_windows(engine: PathBuf, exe: PathBuf) {
             std::thread::sleep(Duration::from_millis(700));
         }
     });
+}
+
+const CLIENT: &str = r"Software\Clients\StartMenuInternet\Ryoku";
+const DOCUMENT: &str = r"Software\Classes\RyokuHTML";
+
+/// Lists Ryoku among the browsers Windows can open links with. Only this user's registry changes.
+fn register(exe: &Path) -> windows::core::Result<()> {
+    let exe = exe.to_string_lossy();
+    let (icon, open) = (format!("{exe},0"), format!("\"{exe}\" \"%1\""));
+    let under = |key: &str, sub: &str| format!(r"{key}\{sub}");
+    let capabilities = under(CLIENT, "Capabilities");
+    let mut values = vec![
+        (DOCUMENT.to_string(), "", "Ryoku page".to_string()),
+        (under(DOCUMENT, "DefaultIcon"), "", icon.clone()),
+        (under(DOCUMENT, "Application"), "ApplicationName", "Ryoku".to_string()),
+        (under(DOCUMENT, "Application"), "ApplicationIcon", icon.clone()),
+        (under(DOCUMENT, r"shell\open\command"), "", open),
+        (CLIENT.to_string(), "", "Ryoku".to_string()),
+        (under(CLIENT, "DefaultIcon"), "", icon.clone()),
+        (under(CLIENT, r"shell\open\command"), "", format!("\"{exe}\"")),
+        (capabilities.clone(), "ApplicationName", "Ryoku".to_string()),
+        (capabilities.clone(), "ApplicationDescription", "A calm web browser".to_string()),
+        (capabilities.clone(), "ApplicationIcon", icon),
+        (under(&capabilities, "StartMenu"), "StartMenuInternet", "Ryoku".to_string()),
+    ];
+    for kind in ["http", "https"] {
+        values.push((under(&capabilities, "URLAssociations"), kind, "RyokuHTML".to_string()));
+    }
+    for kind in [".htm", ".html", ".xhtml"] {
+        values.push((under(&capabilities, "FileAssociations"), kind, "RyokuHTML".to_string()));
+    }
+    // Last, so that Windows never sees half of it.
+    values.push((r"Software\RegisteredApplications".to_string(), "Ryoku", capabilities));
+    for (key, name, value) in values {
+        let data: Vec<u16> = value.encode_utf16().chain([0]).collect();
+        unsafe {
+            RegSetKeyValueW(
+                HKEY_CURRENT_USER,
+                &HSTRING::from(key),
+                &HSTRING::from(name),
+                REG_SZ.0,
+                Some(data.as_ptr().cast()),
+                (data.len() * 2) as u32,
+            )
+            .ok()?;
+        }
+    }
+    unsafe { SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None) };
+    Ok(())
+}
+
+/// Windows lets only the user choose the default, on this page of its settings.
+pub fn offer_as_default(exe: &Path) {
+    if let Err(err) = register(exe) {
+        tracing::warn!(error = %err, "Ryoku was not registered with Windows");
+        return;
+    }
+    let _ = std::process::Command::new("explorer.exe")
+        .arg("ms-settings:defaultapps?registeredAppUser=Ryoku")
+        .spawn();
+}
+
+/// After Ryoku's folder has moved, links must still find it.
+pub fn refresh_registration(exe: &Path) {
+    let mut data = [0u16; 1024];
+    let mut size = std::mem::size_of_val(&data) as u32;
+    let found = unsafe {
+        RegGetValueW(
+            HKEY_CURRENT_USER,
+            &HSTRING::from(format!(r"{DOCUMENT}\shell\open\command")),
+            PCWSTR::null(),
+            RRF_RT_REG_SZ,
+            None,
+            Some(data.as_mut_ptr().cast()),
+            Some(&mut size),
+        )
+        .is_ok()
+    };
+    let end = data.iter().position(|&c| c == 0).unwrap_or(data.len());
+    let now = String::from_utf16_lossy(&data[..end]);
+    if found && now != format!("\"{}\" \"%1\"", exe.to_string_lossy()) {
+        let _ = register(exe);
+    }
 }
 
 fn set_taskbar(w: HWND, exe: &str) -> windows::core::Result<()> {

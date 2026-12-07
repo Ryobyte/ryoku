@@ -193,7 +193,7 @@ async function recolor() {
 }
 
 // Our own Settings page may open these browser pages, which a web page cannot link to.
-const BROWSER_PAGES = ["extensions", "history", "downloads", "settings", "settings/appearance", "settings/search", "settings/help"];
+const BROWSER_PAGES = ["extensions", "history", "downloads", "settings", "settings/appearance", "settings/search", "settings/help", "settings/importData"];
 chrome.runtime.onMessageExternal.addListener((msg, sender, sendResponse) => {
   (async () => {
     const { apiBaseUrl } = await getRuntimeConfig();

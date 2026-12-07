@@ -90,6 +90,10 @@
   all("[data-chrome]").forEach((b) => (b.onclick = () =>
     NR.api("/api/shell/command", "POST", { action: "open_chrome_window", url: b.dataset.chrome }).catch(() => {})));
   $("sleep").onchange = (e) => set({ sleep_minutes: +e.target.value });
+  $("make-default").onclick = async () => {
+    await NR.api("/api/shell/command", "POST", { action: "make_default" }).catch(() => {});
+    $("default-note").textContent = "Windows settings opened. Choose Ryoku as the web browser there.";
+  };
   $("home-style").onchange = (e) => set({ home_style: e.target.value });
   $("home-wall").onchange = (e) => set({ home_wallpaper: e.target.checked });
   $("glass-on").onchange = (e) => set({ glass: e.target.checked });
@@ -285,7 +289,7 @@
     document.querySelector(".layout-choice-grid").closest(".set").remove();
     all(".group").forEach((g) => g.children.length || g.remove());
     all('.theme-card[data-look*=\'"glass": true\']').forEach((c) => c.remove());
-    $("engine-layout").hidden = false;
+    $("engine-layout").hidden = $("move-in").hidden = false;
     document.querySelector('.settings > nav a[href="#workspaces"]').remove();
     $("p-workspaces").remove();
     document.querySelector('.settings > nav a[href="#shortcuts"]').remove();

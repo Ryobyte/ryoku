@@ -19,6 +19,8 @@
     draw(await NR.api("/api/appearance", "PUT", JSON.parse(c.dataset.look)));
     NR.extension({ recolor: true });
   }));
+  $("import").onclick = () => NR.extension({ open: "settings/importData" });
+  $("make-default").onclick = () => NR.api("/api/shell/command", "POST", { action: "make_default" }).catch(() => {});
   $("services").onchange = (e) => ($("terms").style.visibility = e.target.checked ? "" : "hidden");
   $("start").onclick = async () => {
     $("start").disabled = true;

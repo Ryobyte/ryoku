@@ -35,7 +35,9 @@ jobs:
           if (-not (Test-Path dist\Ryoku\engine\chrome.exe.original)) { throw "chrome.exe was not renamed" }
       - name: Pack
         run: |
-          Compress-Archive dist\Ryoku Ryoku-windows-x64.zip -CompressionLevel Optimal
+          New-Item -ItemType Directory pack | Out-Null
+          Copy-Item dist\Ryoku pack -Recurse
+          Compress-Archive pack\Ryoku Ryoku-windows-x64.zip -CompressionLevel Optimal
           "{0}  Ryoku-windows-x64.zip" -f (Get-FileHash Ryoku-windows-x64.zip).Hash.ToLower() | Set-Content SHA256.txt
           Get-Item Ryoku-windows-x64.zip, SHA256.txt | Format-Table Name, Length
       - name: Use it
@@ -51,6 +53,12 @@ jobs:
           name: shots
           path: shots
           if-no-files-found: ignore
+      # The download is itself the release zip.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ryoku-windows-x64
+          path: pack
+          include-hidden-files: true
       - name: Publish
         if: startsWith(github.ref, 'refs/tags/v') || inputs.version != ''
         env:

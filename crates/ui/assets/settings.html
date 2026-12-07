@@ -29,6 +29,10 @@
     <main>
       <section class="pane" id="p-general">
         <h2>General</h2><p class="lede">Changes save as you make them.</p>
+        <div class="group" id="move-in" hidden>
+          <div class="set"><div>Default browser<small id="default-note">Links in other apps open in Ryoku.</small></div><button id="make-default" class="icon-btn" type="button">Make default</button></div>
+          <div class="set"><div>Import from another browser<small>Close the other browser first. Passwords are imported under <a href="#passwords">Passwords</a>.</small></div><button class="icon-btn" type="button" data-chrome="chrome://settings/importData">Import</button></div>
+        </div>
         <div class="group">
           <label class="set"><div>Address bar searches with</div><select id="provider" class="text-input"><option value="metasearch">Ryoku search</option><option value="google">Google</option></select></label>
 
@@ -283,7 +287,9 @@
           <div>
             <h2>Saved Local Passwords</h2>
             <p class="settings-desc" id="vault-count-label">0 credentials stored locally</p>
+            <p class="settings-desc" id="vault-import-note">To import, export your passwords from the other browser as a CSV file, and choose it here.</p>
           </div>
+          <button id="vault-import" class="icon-btn" type="button">Import passwords</button><input id="vault-file" type="file" accept=".csv,text/csv" hidden />
           <input id="vault-search" type="search" class="text-input text-input--compact" placeholder="Filter by site or username…" />
         </div>
         <div id="vault-list" class="engine-table" style="margin-top: 14px;"></div>
@@ -297,7 +303,7 @@
       <section class="pane" id="p-shortcuts"><h2>Shortcuts</h2><p class="lede">Right-click a tab for more actions, or drag it to reorder or pin it.</p>
         <div class="group"><div class="set"><div>New tab</div><kbd>Ctrl+T</kbd></div><div class="set"><div>Close tab</div><kbd>Ctrl+W</kbd></div><div class="set"><div>Reopen closed tab</div><kbd>Ctrl+Shift+T</kbd></div><div class="set"><div>Next or previous tab</div><kbd>Ctrl+Tab / Ctrl+Shift+Tab</kbd></div><div class="set"><div>Address bar</div><kbd>Ctrl+L</kbd></div><div class="set"><div>Show or hide tabs</div><kbd>Ctrl+Shift+S</kbd></div><div class="set"><div>Back or forward</div><kbd>Alt+← / Alt+→</kbd></div><div class="set"><div>Reload</div><kbd>Ctrl+R / F5</kbd></div><div class="set"><div>Settings</div><kbd>Ctrl+,</kbd></div><div class="set"><div>Find in page</div><kbd>Ctrl+F</kbd></div><div class="set"><div>Bookmark page</div><kbd>Ctrl+D</kbd></div><div class="set"><div>History</div><kbd>Ctrl+H</kbd></div><div class="set"><div>Downloads</div><kbd>Ctrl+J</kbd></div><div class="set"><div>Go to tab 1–8, or the last</div><kbd>Ctrl+1…8 / Ctrl+9</kbd></div><div class="set"><div>Zoom</div><kbd>Ctrl++ / Ctrl+- / Ctrl+0</kbd></div><div class="set"><div>Print</div><kbd>Ctrl+P</kbd></div><div class="set"><div>Full screen</div><kbd>F11</kbd></div><div class="set"><div>Developer tools</div><kbd>F12</kbd></div><div class="set"><div>Search box on a results page</div><kbd>/</kbd></div></div></section>
       <section class="pane" id="p-about">
-        <h2>About</h2><p class="lede">Ryoku 0.10, made by Ryo.</p>
+        <h2>About</h2><p class="lede">Ryoku 0.11, made by Ryo.</p>
         <div class="group">
           <div class="set"><div>Helium<small>The browser Ryoku is based on, by imput and contributors. GPL-3.0.</small></div><a class="icon-btn" href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Source code</a></div>
           <div class="set"><div>ungoogled-chromium<small>Privacy patches used by Helium. BSD 3-Clause.</small></div><a class="icon-btn" href="https://github.com/ungoogled-software/ungoogled-chromium" target="_blank" rel="noopener">Source code</a></div>

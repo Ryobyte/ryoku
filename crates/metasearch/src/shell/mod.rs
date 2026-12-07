@@ -489,6 +489,8 @@ pub enum ShellCommand {
     FocusOmnibox,
     /// Closes the browser and opens it again.
     Restart,
+    /// Offers the browser to Windows as a default, and opens the Windows page where it is chosen.
+    MakeDefault,
     /// Sent by the built-in extension: which tab Chrome shows, counted by age.
     ChromeActive { rank: usize, count: usize },
     /// Moves the window with the mouse (one-window mode has no title bar over the sidebar).

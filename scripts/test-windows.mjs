@@ -67,6 +67,18 @@ for (const [i, name, color] of [[3, "forest", [35, 55, 45]], [4, "ocean", [29, 4
   const points = count(`3-${name}`, color);
   check(`theme ${name} colors the window`, points > 300, `${points} points`);
 }
+await evaluate("/settings", `document.getElementById("make-default").click()`);
+await sleep(4000);
+const registered = ps(`(Get-Item 'HKCU:\\Software\\Classes\\RyokuHTML\\shell\\open\\command').GetValue('')`);
+check("offers itself as default browser", registered === `"${exe}" "%1"` && ps(`(Get-ItemProperty 'HKCU:\\Software\\RegisteredApplications').Ryoku`).includes("Ryoku"), registered);
+shot("3-default");
+execFileSync("cmd", ["/s", "/c", `"${registered.replace("%1", "https://example.com/?from=link")}"`], { windowsVerbatimArguments: true, timeout: 20000 });
+await sleep(4000);
+check("a link from another app opens here", (await targets()).some((t) => t.url.includes("from=link")));
+await evaluate("/settings", `NR.extension({ open: "settings/importData" })`);
+await sleep(3000);
+check("import page opens", (await targets()).some((t) => t.url.includes("importData")));
+shot("3-import");
 await evaluate("/settings", `NR.api("/api/shell/command", "POST", { action: "restart" }).catch(() => {})`);
 await sleep(15000);
 check("comes back after a restart", (await targets().catch(() => [])).some((t) => t.url.includes("/settings")));
