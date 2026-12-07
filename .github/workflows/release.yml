@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      # Lets Ryoku.exe run without the Visual C++ runtime.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the code
+        run: cargo test -p ryoku -p metasearch -p browser-ui --release
+      - name: Build
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-ryoku.ps1
+      - name: Prepare the engine
+        run: |
+          Start-Process dist\Ryoku\Ryoku.exe --prepare -Wait
+          if (-not (Test-Path dist\Ryoku\engine\ryoku-branded-2)) { throw "The engine was not prepared" }
+          if (-not (Test-Path dist\Ryoku\engine\chrome.exe.original)) { throw "chrome.exe was not renamed" }
+      - name: Pack
+        run: |
+          Compress-Archive dist\Ryoku Ryoku-windows-x64.zip -CompressionLevel Optimal
+          "{0}  Ryoku-windows-x64.zip" -f (Get-FileHash Ryoku-windows-x64.zip).Hash.ToLower() | Set-Content SHA256.txt
+          Get-Item Ryoku-windows-x64.zip, SHA256.txt | Format-Table Name, Length
+      - name: Use it
+        run: |
+          Expand-Archive Ryoku-windows-x64.zip trial
+          node scripts/test-windows.mjs trial\Ryoku shots
+      - name: Show its log
+        if: always()
+        run: Get-Content trial\Ryoku\ryoku.log -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
+          if-no-files-found: ignore
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ${{ github.ref_name }} Ryoku-windows-x64.zip SHA256.txt --title "Ryoku ${{ github.ref_name }}" --notes-file RELEASE.md

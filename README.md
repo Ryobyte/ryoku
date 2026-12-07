@@ -11,7 +11,15 @@ extensions from the Chrome Web Store work.
 - **Dark themes for any website.**
 - **Sleeping tabs:** tabs out of use give their memory back.
 
-## Build
+## Download
+
+1. Get **Ryoku-windows-x64.zip** from the [latest release](https://github.com/Ryobyte/ryoku/releases/latest). It has everything in it.
+2. Unzip the whole folder somewhere you will keep it.
+3. Open `Ryoku.exe`.
+
+Ryoku is not signed, so Windows may say it protected your PC. If you trust it, choose **More info**, then **Run anyway**.
+
+## Build it yourself
 
 You need Windows 10 or 11 (64-bit), [Rust](https://rustup.rs) and the Visual Studio C++ Build Tools.
 
@@ -28,6 +36,13 @@ The browser is then `dist\Ryoku\Ryoku.exe`.
 | `crates/metasearch` | The local server: search, settings, vault, website themes |
 | `crates/ui` | The pages and the built-in extension |
 | `crates/browser` | The earlier version, on CEF. Not built by `BUILD.bat` |
+
+## License
+
+Ryoku's own code is under the [Apache License 2.0](LICENSE): use it, change it and share it, also for
+money. In return, keep the [NOTICE](NOTICE) file, which credits Ryo.
+
+Helium keeps its own license (GPL-3.0), and so does the changed copy of it in the download.
 
 ## Credits
 

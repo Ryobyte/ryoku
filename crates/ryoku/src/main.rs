@@ -33,6 +33,15 @@ fn main() {
         .filter(|a| !a.starts_with('-'))
         .collect();
 
+    // For making a release: change the engine now rather than at the first start.
+    if std::env::args().any(|a| a == "--prepare") {
+        pak::brand(&engine);
+        #[cfg(windows)]
+        exe::brand(&program);
+        slim(&engine);
+        return;
+    }
+
     let paths = match paths::BrowserPaths::resolve_and_create() {
         Ok(p) => p,
         Err(_) => std::process::exit(1),
@@ -50,9 +59,9 @@ fn main() {
     start_log(&exe);
 
     if !program.exists() {
-        error!(path = %program.display(), "The browser engine is missing; run BUILD.bat again");
+        error!(path = %program.display(), "The browser engine is missing");
         #[cfg(windows)]
-        win::message("The browser engine is missing. Run BUILD.bat again.");
+        win::message("Part of Ryoku is missing. Download it again, and unzip the whole folder.");
         return;
     }
     // Left by an earlier run; it would also keep the engine's files in use.

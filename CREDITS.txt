@@ -20,3 +20,9 @@ The engine folder is Helium's official Windows release. Ryoku changes these thin
 The code for this is in crates\ryoku\src (pak.rs, exe.rs, main.rs).
 Helium's source code and license are at the addresses above. Helium's authors do not make or
 endorse Ryoku.
+
+Licenses: Ryoku's own code is under Apache 2.0 (LICENSE, NOTICE). The engine folder is under GPL-3.0
+(licenses\Helium-GPL-3.0.txt) and the licenses of the projects in it. Its complete source code:
+- Helium 0.22.7.1 for Windows: https://github.com/imputnet/helium-windows/tree/0.22.7.1
+- Ryoku's changes to it: https://github.com/Ryobyte/ryoku (crates/ryoku/src)
+The changes were first made in December 2026.

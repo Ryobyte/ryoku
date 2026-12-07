@@ -79,5 +79,5 @@ if ($have -ne $Version) {
 Write-Host "[3/3] Finishing..." -ForegroundColor Cyan
 try { Copy-Item (Join-Path $Root "target\release\ryoku.exe") (Join-Path $Out "Ryoku.exe") -Force }
 catch { throw "Close Ryoku first, then run BUILD.bat again." }
-Copy-Item (Join-Path $Root "CREDITS.txt") $Out -Force
+foreach ($f in "CREDITS.txt", "LICENSE", "NOTICE", "licenses") { Copy-Item (Join-Path $Root $f) $Out -Recurse -Force }
 Write-Host "Done: $Out\Ryoku.exe" -ForegroundColor Green
