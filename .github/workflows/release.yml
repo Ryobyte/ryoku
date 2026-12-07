@@ -4,6 +4,10 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish, such as v0.10.0. Leave empty to only test."
+        default: ""
 
 permissions:
   contents: write
@@ -48,7 +52,10 @@ jobs:
           path: shots
           if-no-files-found: ignore
       - name: Publish
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create ${{ github.ref_name }} Ryoku-windows-x64.zip SHA256.txt --title "Ryoku ${{ github.ref_name }}" --notes-file RELEASE.md
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          if ($env:VERSION -notmatch '^v\d+\.\d+\.\d+$') { throw "A version looks like v0.10.0" }
+          gh release create $env:VERSION Ryoku-windows-x64.zip SHA256.txt --target $env:GITHUB_SHA --title "Ryoku $env:VERSION" --notes-file RELEASE.md
