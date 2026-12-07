@@ -18,6 +18,8 @@ function shot(name) {
   const file = path.join(shots, `${name}.png`);
   return ps(`Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $b.Size); $i.Save('${file}')`);
 }
+// How many of the points looked at on a screenshot have this color.
+const count = (name, [r, g, b]) => +ps(`Add-Type -AssemblyName System.Drawing; $i = [Drawing.Bitmap]::FromFile('${path.join(shots, `${name}.png`)}'); $n = 0; for ($x = 0; $x -lt $i.Width; $x += 8) { for ($y = 0; $y -lt $i.Height; $y += 8) { $p = $i.GetPixel($x, $y); if ([Math]::Abs($p.R - ${r}) -le 2 -and [Math]::Abs($p.G - ${g}) -le 2 -and [Math]::Abs($p.B - ${b}) -le 2) { $n++ } } }; $n`);
 const targets = async () => (await fetch("http://127.0.0.1:9333/json")).json();
 async function evaluate(match, expression) {
   const page = (await targets()).find((t) => t.type === "page" && t.url.includes(match));
@@ -56,12 +58,14 @@ await sleep(6000);
 check("a second start opens in the same window", (await targets()).some((t) => t.url.includes("/settings")));
 check("extension loaded", (await targets()).some((t) => t.url.startsWith("chrome-extension://nedoodhdfklakjaoeiokampkhfccmnpi")) || (await evaluate("/settings", "NR.extension({}).then(r => r !== null)")));
 shot("2-settings");
-for (const [i, name] of [[3, "forest"], [4, "ocean"], [5, "sunset"]]) {
+for (const [i, name, color] of [[3, "forest", [35, 55, 45]], [4, "ocean", [29, 46, 75]], [5, "sunset", [69, 39, 40]]]) {
   await evaluate("/settings", `document.querySelectorAll(".theme-card")[${i}].click()`);
   await sleep(4500);
   shot(`3-${name}`);
   const asks = await evaluate("/settings", `!document.getElementById("restart-bar").hidden`);
   check(`theme ${name} without a restart`, asks === false);
+  const points = count(`3-${name}`, color);
+  check(`theme ${name} colors the window`, points > 300, `${points} points`);
 }
 await evaluate("/settings", `NR.api("/api/shell/command", "POST", { action: "restart" }).catch(() => {})`);
 await sleep(15000);
